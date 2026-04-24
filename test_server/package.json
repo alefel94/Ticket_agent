@@ -1,0 +1,12 @@
+{
+  "name": "ticket-agent-test-server",
+  "version": "1.0.0",
+  "description": "Mock server para probar ticket-agent localmente",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.7.5"
+  }
+}

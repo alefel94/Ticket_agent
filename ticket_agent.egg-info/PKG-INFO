@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: ticket-agent
+Version: 0.1.0
+Summary: Agente de impresión de tickets via Socket.IO
+Requires-Python: >=3.9
+Requires-Dist: python-socketio[client]>=5.11
+Requires-Dist: python-escpos>=3.1
+Requires-Dist: pydantic>=2.0
+Requires-Dist: click>=8.1
+Requires-Dist: rich>=13.0
+Requires-Dist: pyserial>=3.5
