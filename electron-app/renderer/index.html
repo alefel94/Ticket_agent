@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:;">
+  <title>Ticket Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Titlebar -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <span class="app-icon">🖨</span>
+      <span class="app-name">Ticket Agent</span>
+    </div>
+    <div class="titlebar-controls">
+      <button onclick="api.window.minimize()">─</button>
+      <button onclick="api.window.maximize()">□</button>
+      <button class="close" onclick="api.window.close()">✕</button>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-btn active" data-tab="empresa">Empresa</button>
+        <button class="nav-btn" data-tab="conexion">Conexión</button>
+        <button class="nav-btn" data-tab="impresora">Impresora</button>
+        <button class="nav-btn" data-tab="log">Log</button>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button id="btn-toggle" class="btn-primary" onclick="toggleAgent()">Iniciar agente</button>
+        <button class="btn-secondary" onclick="testPrint()">Test print</button>
+      </div>
+
+      <div id="status-badge" class="status-badge stopped">
+        <span class="dot"></span>
+        <span id="status-text">Detenido</span>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Tab: Empresa -->
+      <section id="tab-empresa" class="tab active">
+        <h2>Datos de la empresa</h2>
+
+        <div class="logo-area">
+          <div id="logo-preview" class="logo-placeholder">Sin logo</div>
+          <button class="btn-secondary" onclick="selectLogo()">Cambiar logo</button>
+        </div>
+
+        <div class="form-grid">
+          <label>Nombre de la empresa
+            <input id="empresa_nombre" type="text" placeholder="DISTRIBUIDORA DE CARNES..." />
+          </label>
+          <label>Tipo de venta
+            <input id="empresa_tipo_venta" type="text" placeholder="Mayoreo y Menudeo" />
+          </label>
+          <label>Dirección (línea 1)
+            <input id="empresa_dir1" type="text" placeholder="Calle y número" />
+          </label>
+          <label>Dirección (línea 2)
+            <input id="empresa_dir2" type="text" placeholder="Colonia, C.P., Ciudad" />
+          </label>
+          <label>Teléfonos
+            <input id="empresa_telefonos" type="text" placeholder="3317369876, 3311126369" />
+          </label>
+          <label class="full">Leyenda del ticket
+            <textarea id="empresa_leyenda" rows="2" placeholder="FAVOR DE LEER: ..."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab: Conexión -->
+      <section id="tab-conexion" class="tab">
+        <h2>Conexión al servidor</h2>
+        <div class="form-grid">
+          <label class="full">URL del servidor Socket.IO
+            <input id="server_url" type="text" placeholder="http://localhost:3000" />
+          </label>
+          <label>Segundos entre reconexiones
+            <input id="reconnect_delay" type="number" min="1" max="60" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab: Impresora -->
+      <section id="tab-impresora" class="tab">
+        <h2>Configuración de impresora</h2>
+        <div class="form-grid">
+          <label>Tipo de conexión
+            <select id="printer_type">
+              <option value="win32">Windows (Win32)</option>
+              <option value="serial">Serial / USB-Serial</option>
+              <option value="usb">USB directo</option>
+              <option value="console">Consola (debug)</option>
+            </select>
+          </label>
+          <label>Nombre en Windows
+            <input id="printer_name" type="text" placeholder="POS58 Printer" />
+          </label>
+          <label>Puerto serial
+            <input id="printer_port" type="text" placeholder="COM3" />
+          </label>
+          <label>Baudrate
+            <input id="printer_baudrate" type="number" placeholder="9600" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab: Log -->
+      <section id="tab-log" class="tab">
+        <h2>Log del agente</h2>
+        <div id="log-box"></div>
+        <button class="btn-secondary small" onclick="clearLog()">Limpiar</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Save bar -->
+  <footer class="save-bar">
+    <span id="save-msg"></span>
+    <button class="btn-primary" onclick="saveConfig()">Guardar cambios</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

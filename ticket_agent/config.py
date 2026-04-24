@@ -5,15 +5,24 @@ from typing import Literal
 CONFIG_PATH = Path.home() / ".ticket-agent.json"
 
 DEFAULTS = {
+    # Conexión
     "server_url": "http://localhost:3000",
-    "printer_type": "serial",   # serial | win32 | usb | console
-    "printer_port": "COM3",     # para serial en Windows
+    "reconnect_delay": 5,
+    # Impresora
+    "printer_type": "win32",
+    "printer_port": "COM3",
     "printer_baudrate": 9600,
-    "printer_name": "",         # para win32 (nombre en Panel de Control)
-    "usb_vendor": "",           # para USB directo (hex, ej: "0x04b8")
-    "usb_product": "",          # para USB directo (hex, ej: "0x0202")
-    "reconnect_delay": 5,       # segundos entre intentos de reconexión
-    "logo_path": "",            # ruta absoluta al logo (PNG/JPEG)
+    "printer_name": "",
+    "usb_vendor": "",
+    "usb_product": "",
+    "logo_path": "",
+    # Datos de la empresa (editables desde la app)
+    "empresa_nombre": "DISTRIBUIDORA DE CARNES LA FORTALEZA S DE R.L. DE C.V.",
+    "empresa_tipo_venta": "Mayoreo y Menudeo",
+    "empresa_dir1": "Venustiano Carranza #710C",
+    "empresa_dir2": "Col. Vicente Guerrero C.P. 45200, Zapopan, Jal.",
+    "empresa_telefonos": "3317369876, 3311126369",
+    "empresa_leyenda": "FAVOR DE LEER: Por ser producto perecedero NO SE ACEPTAN DEVOLUCIONES",
 }
 
 

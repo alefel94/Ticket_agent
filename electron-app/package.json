@@ -1,0 +1,12 @@
+{
+  "name": "ticket-agent-app",
+  "version": "1.0.0",
+  "description": "Panel de control para ticket-agent",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^28.3.3"
+  }
+}

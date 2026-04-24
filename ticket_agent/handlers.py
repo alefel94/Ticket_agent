@@ -75,22 +75,23 @@ def _lfield(label: str, value: str) -> list[str]:
 
 # ── Formato del ticket ────────────────────────────────────────────────────────
 
-def format_ticket(pedido: Pedido) -> list[str]:
+def format_ticket(pedido: Pedido, cfg: dict | None = None) -> list[str]:
+    from ticket_agent.config import load as load_cfg
+    if cfg is None:
+        cfg = load_cfg()
+
     lines = []
 
-    # Encabezado empresa
+    # Encabezado empresa (desde config)
+    for part in _wrap(cfg.get("empresa_nombre", "")):
+        lines.append(_center(part))
     lines += [
         _sep("="),
-        _center("DISTRIBUIDORA DE CARNES"),
-        _center("LA FORTALEZA"),
-        _center("S DE R.L. DE C.V."),
-        _sep("="),
-        _center("Mayoreo y Menudeo"),
+        _center(cfg.get("empresa_tipo_venta", "")),
         _sep("-"),
-        "Venustiano Carranza #710C",
-        "Col. Vicente Guerrero",
-        "C.P. 45200, Zapopan, Jal.",
-        "Tel: 3317369876, 3311126369",
+        cfg.get("empresa_dir1", ""),
+        cfg.get("empresa_dir2", ""),
+        f"Tel: {cfg.get('empresa_telefonos', '')}",
         _sep("="),
     ]
 
@@ -126,7 +127,7 @@ def format_ticket(pedido: Pedido) -> list[str]:
     ]
 
     # Leyenda
-    lines += _wrap("FAVOR DE LEER: Por ser producto perecedero NO SE ACEPTAN DEVOLUCIONES")
+    lines += _wrap(cfg.get("empresa_leyenda", ""))
     lines += [_sep("="), "", ""]
 
     return lines
