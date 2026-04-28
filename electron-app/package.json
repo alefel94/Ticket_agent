@@ -4,9 +4,36 @@
   "description": "Panel de control para ticket-agent",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.lafortaleza.ticket-agent",
+    "productName": "Ticket Agent",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**"
+    ],
+    "extraResources": [
+      { "from": "../assets", "to": "assets" }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ticket Agent"
+    }
   },
   "devDependencies": {
-    "electron": "^28.3.3"
+    "electron": "^30.5.1",
+    "electron-builder": "^25.0.0"
   }
 }

@@ -2,8 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: file:;">
   <title>Ticket Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,90 +14,145 @@
   <!-- Titlebar -->
   <div class="titlebar">
     <div class="titlebar-left">
-      <span class="app-icon">🖨</span>
-      <span class="app-name">Ticket Agent</span>
+      <span class="app-icon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="3.5" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M4 3.5V2.8C4 2.36 4.36 2 4.8 2h4.4c.44 0 .8.36.8.8v.7" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M3.5 7h7M3.5 9.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="app-name">TICKET AGENT</span>
+      <span class="app-version">SYS</span>
     </div>
     <div class="titlebar-controls">
-      <button onclick="api.window.minimize()">─</button>
-      <button onclick="api.window.maximize()">□</button>
-      <button class="close" onclick="api.window.close()">✕</button>
+      <button id="btn-minimize">─</button>
+      <button id="btn-maximize">□</button>
+      <button id="btn-close" class="close">✕</button>
     </div>
+  </div>
+
+  <!-- Banner papel agotado -->
+  <div id="paper-alert" class="paper-alert hidden">
+    <span class="paper-alert-icon">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path d="M7.5 2L13.5 12.5H1.5L7.5 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M7.5 6V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="7.5" cy="11" r="0.6" fill="currentColor"/>
+      </svg>
+    </span>
+    <div class="paper-alert-text">
+      <strong>PAPEL AGOTADO</strong>
+      <span id="paper-alert-detail">Agrega papel a la impresora para continuar</span>
+    </div>
+    <span class="paper-alert-spinner"></span>
   </div>
 
   <div class="layout">
 
     <!-- Sidebar -->
     <aside class="sidebar">
+
+      <div class="sidebar-brand">
+        <div class="brand-dot"></div>
+        <span class="brand-label">CONTROL</span>
+      </div>
+
       <nav>
-        <button class="nav-btn active" data-tab="empresa">Empresa</button>
-        <button class="nav-btn" data-tab="conexion">Conexión</button>
-        <button class="nav-btn" data-tab="impresora">Impresora</button>
-        <button class="nav-btn" data-tab="log">Log</button>
+        <button class="nav-btn active" data-tab="conexion">
+          <svg class="nav-icon" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <circle cx="6.5" cy="6.5" r="2.2" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 6.5h2M10 6.5h2M6.5 1v2M6.5 10v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Conexión
+        </button>
+        <button class="nav-btn" data-tab="impresora">
+          <svg class="nav-icon" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <rect x="1.5" y="4.5" width="10" height="6.5" rx="1" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4 4.5V3C4 2.45 4.45 2 5 2h3c.55 0 1 .45 1 1v1.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4 8h5M4 10h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Impresora
+        </button>
+        <button class="nav-btn" data-tab="log">
+          <svg class="nav-icon" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <path d="M2.5 3.5h8M2.5 6.5h8M2.5 9.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Log
+        </button>
+        <button class="nav-btn" data-tab="historial">
+          <svg class="nav-icon" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <rect x="1.5" y="1.5" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1.5 5h10M1.5 8h10M5 5v6.5" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          Historial
+        </button>
       </nav>
 
+      <div class="sidebar-sep"></div>
+
       <div class="sidebar-actions">
-        <button id="btn-toggle" class="btn-primary" onclick="toggleAgent()">Iniciar agente</button>
-        <button class="btn-secondary" onclick="testPrint()">Test print</button>
+        <button id="btn-toggle" class="btn-primary">Iniciar agente</button>
+        <button id="btn-test" class="btn-secondary">Test print</button>
       </div>
 
-      <div id="status-badge" class="status-badge stopped">
-        <span class="dot"></span>
-        <span id="status-text">Detenido</span>
+      <div class="status-group">
+        <div id="status-badge" class="status-badge stopped">
+          <span class="dot"></span>
+          <span id="status-text">Detenido</span>
+        </div>
+        <div id="printer-badge" class="status-badge printer-unknown">
+          <span class="dot"></span>
+          <span id="printer-text">Impresora</span>
+        </div>
       </div>
+
     </aside>
 
     <!-- Content -->
     <main class="content">
 
-      <!-- Tab: Empresa -->
-      <section id="tab-empresa" class="tab active">
-        <h2>Datos de la empresa</h2>
-
-        <div class="logo-area">
-          <div id="logo-preview" class="logo-placeholder">Sin logo</div>
-          <button class="btn-secondary" onclick="selectLogo()">Cambiar logo</button>
-        </div>
-
-        <div class="form-grid">
-          <label>Nombre de la empresa
-            <input id="empresa_nombre" type="text" placeholder="DISTRIBUIDORA DE CARNES..." />
-          </label>
-          <label>Tipo de venta
-            <input id="empresa_tipo_venta" type="text" placeholder="Mayoreo y Menudeo" />
-          </label>
-          <label>Dirección (línea 1)
-            <input id="empresa_dir1" type="text" placeholder="Calle y número" />
-          </label>
-          <label>Dirección (línea 2)
-            <input id="empresa_dir2" type="text" placeholder="Colonia, C.P., Ciudad" />
-          </label>
-          <label>Teléfonos
-            <input id="empresa_telefonos" type="text" placeholder="3317369876, 3311126369" />
-          </label>
-          <label class="full">Leyenda del ticket
-            <textarea id="empresa_leyenda" rows="2" placeholder="FAVOR DE LEER: ..."></textarea>
-          </label>
-        </div>
-      </section>
-
       <!-- Tab: Conexión -->
-      <section id="tab-conexion" class="tab">
-        <h2>Conexión al servidor</h2>
+      <section id="tab-conexion" class="tab active">
+        <div class="tab-header">
+          <h2>Conexión</h2>
+          <span class="tab-chip">Socket.IO</span>
+        </div>
+
         <div class="form-grid">
-          <label class="full">URL del servidor Socket.IO
+          <label class="full">
+            <span class="field-label">URL del servidor Socket.IO</span>
             <input id="server_url" type="text" placeholder="http://localhost:3000" />
           </label>
-          <label>Segundos entre reconexiones
+          <label>
+            <span class="field-label">Token de autenticación</span>
+            <input id="auth_token" type="password" placeholder="Vacío si no aplica" />
+          </label>
+          <label>
+            <span class="field-label">Segundos entre reconexiones</span>
             <input id="reconnect_delay" type="number" min="1" max="60" />
           </label>
         </div>
+
+        <div class="section-divider"></div>
+
+        <p class="section-label">Sistema</p>
+        <label class="toggle-row">
+          <input id="autostart" type="checkbox" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Iniciar automáticamente con Windows</span>
+        </label>
       </section>
 
       <!-- Tab: Impresora -->
       <section id="tab-impresora" class="tab">
-        <h2>Configuración de impresora</h2>
+        <div class="tab-header">
+          <h2>Impresora</h2>
+          <span class="tab-chip">Hardware</span>
+        </div>
+
         <div class="form-grid">
-          <label>Tipo de conexión
+          <label>
+            <span class="field-label">Tipo de conexión</span>
             <select id="printer_type">
               <option value="win32">Windows (Win32)</option>
               <option value="serial">Serial / USB-Serial</option>
@@ -102,23 +160,81 @@
               <option value="console">Consola (debug)</option>
             </select>
           </label>
-          <label>Nombre en Windows
-            <input id="printer_name" type="text" placeholder="POS58 Printer" />
+          <div class="field-spacer"></div>
+
+          <!-- Win32 -->
+          <label id="field-printer-name" class="full">
+            <span class="field-label">Impresora de Windows</span>
+            <select id="printer_name"><option value="">Detectando...</option></select>
           </label>
-          <label>Puerto serial
-            <input id="printer_port" type="text" placeholder="COM3" />
+
+          <!-- Serial -->
+          <label id="field-printer-port">
+            <span class="field-label">Puerto COM</span>
+            <select id="printer_port"><option value="">Detectando...</option></select>
           </label>
-          <label>Baudrate
-            <input id="printer_baudrate" type="number" placeholder="9600" />
+          <label id="field-printer-baudrate">
+            <span class="field-label">Baudrate</span>
+            <select id="printer_baudrate">
+              <option value="9600">9600</option>
+              <option value="19200">19200</option>
+              <option value="38400">38400</option>
+              <option value="57600">57600</option>
+              <option value="115200">115200</option>
+            </select>
+          </label>
+
+          <!-- USB -->
+          <label id="field-usb-vendor">
+            <span class="field-label">USB Vendor ID</span>
+            <input id="usb_vendor" type="text" placeholder="04b8" />
+          </label>
+          <label id="field-usb-product">
+            <span class="field-label">USB Product ID</span>
+            <input id="usb_product" type="text" placeholder="0202" />
           </label>
         </div>
+
+        <button id="btn-refresh-printers" class="btn-secondary small" style="margin-top:18px">
+          Actualizar lista
+        </button>
       </section>
 
       <!-- Tab: Log -->
       <section id="tab-log" class="tab">
-        <h2>Log del agente</h2>
+        <div class="tab-header">
+          <h2>Log</h2>
+          <span class="tab-chip">Terminal</span>
+        </div>
         <div id="log-box"></div>
-        <button class="btn-secondary small" onclick="clearLog()">Limpiar</button>
+        <button id="btn-clear-log" class="btn-secondary small">Limpiar</button>
+      </section>
+
+      <!-- Tab: Historial -->
+      <section id="tab-historial" class="tab">
+        <div class="tab-header">
+          <h2>Historial</h2>
+          <span class="tab-chip">Registro</span>
+        </div>
+        <div class="history-toolbar">
+          <span id="history-count" class="history-count"></span>
+          <button id="btn-clear-history" class="btn-secondary small">Limpiar historial</button>
+        </div>
+        <div class="history-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Nota</th>
+                <th>Folio</th>
+                <th>Cliente</th>
+                <th class="right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+          <p id="history-empty" class="history-empty">Sin tickets registrados aún.</p>
+        </div>
       </section>
 
     </main>
@@ -127,7 +243,7 @@
   <!-- Save bar -->
   <footer class="save-bar">
     <span id="save-msg"></span>
-    <button class="btn-primary" onclick="saveConfig()">Guardar cambios</button>
+    <button id="btn-save" class="btn-primary">Guardar cambios</button>
   </footer>
 
   <script src="app.js"></script>
